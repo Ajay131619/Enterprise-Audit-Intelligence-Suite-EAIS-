@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Audit Suite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">EA</div>
+        <div><h2>Enterprise</h2><span>Audit Suite</span></div>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+    <nav>
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <div class="menu-title">SCRUTINY</div>
+        <button class="nav-item" data-page="audit">₹ <span>Rate & Ledger</span></button>
+        <button class="nav-item" data-page="sales">▤ <span>Sales Audit</span></button>
+        <button class="nav-item" data-page="purchase">◫ <span>Purchase Audit</span></button>
+        <button class="nav-item" data-page="tds">% <span>TDS Audit</span></button>
+        <button class="nav-item" data-page="cash">▣ <span>Cash Audit</span></button>
+        <div class="menu-title">CONFIGURATION</div>
+        <button class="nav-item" data-page="rates">◆ <span>Gold & Silver Rates</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="user-card"><div class="avatar">A</div><div><strong>Ajay pachineela</strong><small>Admin login</small></div></div>
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div>
+        <div class="breadcrumb">Enterprise / Audit</div>
+        <h1 id="pageTitle">Dashboard</h1>
+    </div>
+    <div>🔔 &nbsp; ?</div>
+</header>
+
+<section id="dashboardPage" class="page active-page">
+    <div class="welcome">
+        <div><h2>Audit Intelligence Dashboard</h2><p>Upload transaction data and identify compliance exceptions.</p></div>
+        <button class="primary-btn" onclick="showPage('audit')">+ Start New Audit</button>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="dashboard-card"><span>AUDITS COMPLETED</span><strong>128</strong><small>↑ 12% this month</small></div>
+        <div class="dashboard-card"><span>TOTAL RECORDS</span><strong>2.4M</strong><small>Processed this year</small></div>
+        <div class="dashboard-card"><span>EXCEPTIONS</span><strong>24,892</strong><small>1.04% of records</small></div>
+        <div class="dashboard-card"><span>COMPLIANCE</span><strong>94.2%</strong><small>↑ 3.1% improvement</small></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header"><div><h3>Getting Started</h3><p>Run a real audit using your Excel/CSV file.</p></div></div>
+        <div class="getting-started">
+            <div><b>1</b><span>Configure rate rules</span></div>
+            <div><b>2</b><span>Upload transaction file</span></div>
+            <div><b>3</b><span>Run validation</span></div>
+            <div><b>4</b><span>Review exceptions</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="auditPage" class="page">
+    <div class="page-intro">
+        <div><h2>Rate & Ledger Audit</h2><p>Upload transaction data and run the real audit engine.</p></div>
+        <div class="audit-id">Audit ID <strong id="auditId">—</strong></div>
+    </div>
+
+    <div class="panel upload-panel">
+        <div class="panel-header"><div><h3>Upload & Validate</h3><p>Excel or CSV transaction file</p></div><span>XLSX / XLS / CSV</span></div>
+        <div id="dropZone" class="drop-zone">
+            <div class="upload-icon">↑</div>
+            <h3>Drag & drop your file here</h3>
+            <p>or browse from your computer</p>
+            <label class="browse-btn">Browse Files<input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden></label>
+            <div id="selectedFile"></div>
+        </div>
+        <div class="upload-actions">
+            <button class="secondary-btn" onclick="loadLatest()">Restore Latest Result</button>
+            <button class="primary-btn" onclick="runValidation()">Run Validation →</button>
+        </div>
+        <div id="status" class="upload-status">Ready for upload.</div>
+    </div>
+
+    <div id="loadingPanel" class="panel loading-panel">
+        <div class="spinner"></div>
+        <h3>AUDIT INTELLIGENCE IN PROGRESS</h3>
+        <p id="loadingText">Uploading and validating...</p>
+        <div class="progress-container"><div id="progressBar" class="progress-bar"></div></div>
+        <small id="progressPercent">0%</small>
+    </div>
+
+    <div id="results" class="results hidden">
+        <div class="product-average panel">
+            <div class="average-icon">◆</div>
+            <div><span>PRODUCT AVERAGE RATES</span><strong id="productAverage">0</strong><p>Products with usable quantity/rate data</p></div>
+        </div>
+
+        <div class="section-heading"><div><h2>Audit Intelligence Summary</h2><p>Results calculated by the Python audit engine.</p></div><span id="lastRun"></span></div>
+
+        <div class="kpi-grid">
+            <button class="kpi-card" onclick="setFilter('all')"><span class="kpi-icon blue">▦</span><div><span>TOTAL ROWS</span><strong id="totalRows">0</strong><small>All records processed</small></div></button>
+            <button class="kpi-card" onclick="setFilter('error')"><span class="kpi-icon red">!</span><div><span>ERROR ROWS</span><strong id="errorRows">0</strong><small>Records requiring review</small></div></button>
+            <button class="kpi-card"><span class="kpi-icon purple">≠</span><div><span>LEDGER MISMATCH</span><strong id="ledgerMismatch">0</strong><small>Ledger validation</small></div></button>
+            <button class="kpi-card" onclick="setFilter('range')"><span class="kpi-icon orange">↕</span><div><span>RANGE DEVIATIONS</span><strong id="rangeDeviations">0</strong><small>Rate outside range</small></div></button>
+            <button class="kpi-card" onclick="setFilter('uom')"><span class="kpi-icon yellow">⚠</span><div><span>INVALID UOM</span><strong id="invalidUom">0</strong><small>Unit errors</small></div></button>
+            <div class="kpi-card"><div class="compliance-circle"><span id="compliance">0%</span></div><div><span>COMPLIANCE</span><strong id="compliance2">0%</strong><small>Overall compliance</small></div></div>
+        </div>
+
+        <div class="panel exception-panel">
+            <div class="exception-header">
+                <div><h2>Exception Report</h2><p id="recordCount">No result loaded.</p></div>
+                <div class="export-buttons">
+                    <button onclick="downloadFile('/api/audit/export/csv')">↓ CSV</button>
+                    <button onclick="downloadFile('/api/audit/export/excel')">↓ Excel</button>
+                    <button onclick="window.print()">⎙ PDF</button>
+                </div>
+            </div>
+            <div class="table-toolbar">
+                <div class="search-box">⌕ <input id="searchInput" placeholder="Search exception rows..."></div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+                    <button class="filter-btn" onclick="setFilter('range',this)">Rate Deviations</button>
+                    <button class="filter-btn" onclick="setFilter('uom',this)">Invalid UOM</button>
+                    <button class="filter-btn" onclick="setFilter('error',this)">All Errors</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>SNO</th><th>DATE</th><th>VOUCHER</th><th>PARTY</th><th>ACCOUNT</th><th>PRODUCT</th>
+                        <th>UOM</th><th>QTY</th><th>UNIT RATE</th><th>PAN</th><th>MESSAGE</th>
+                    </tr></thead>
+                    <tbody id="exceptionTable"></tbody>
+                </table>
+            </div>
+            <div class="pagination"><span id="paginationInfo"></span><div><button onclick="previousPage()">‹</button><button onclick="nextPage()">›</button></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="ratesPage" class="page">
+    <div class="page-intro"><div><h2>Gold & Silver Rates</h2><p>Configure the rules used by the backend audit engine.</p></div><button class="primary-btn" onclick="saveRates()">Save Rates</button></div>
+    <div class="panel">
+        <div class="panel-header"><div><h3>Rate Rule Book</h3><p>These values are sent to the Python backend.</p></div></div>
+        <div class="rates-table"><table><thead><tr><th>PRODUCT</th><th>MIN RATE</th><th>MAX RATE</th></tr></thead><tbody id="ratesTable"></tbody></table></div>
+    </div>
+</section>
+
+<section id="otherPage" class="page"><div class="empty-page"><div class="empty-icon">⚙</div><h2 id="otherTitle">Module</h2><p>This module can use the same backend audit architecture.</p></div></section>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

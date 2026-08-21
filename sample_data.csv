@@ -1,0 +1,5 @@
+Date,Voucher No,Name of the Party,Sales Account,Product,UOM,Quantity,Unit Rate,PAN
+2026-07-23,JH/2526/4430,Rajesh Jewellers,Jewel Sales Account,Gold Ornaments 18K,Grams,6.53,11000,ABCDE1234F
+2026-07-23,JH/2526/4431,Sri Lakshmi Jewellers,Jewel Sales Account,Gold Ornaments 22K,Grams,9.27,15000,FGHIJ5678K
+2026-07-23,JH/2526/4432,Kumar Gold House,Diamond Sales,Diamond Ring,Carats,0.20,45000,LMNOP1234Q
+2026-07-23,JH/2526/4433,Sri Sai Jewellers,Diamond Sales,Gold Ornaments 18K,WrongUnit,0.36,12000,QRSTU5678V
